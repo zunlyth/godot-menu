@@ -1,0 +1,63 @@
+[gd_scene load_steps=5 format=3 uid="uid://ba7xf1mwr668f"]
+
+[ext_resource type="Script" path="res://scripts/UI/btn_animation.gd" id="1_04t62"]
+[ext_resource type="PackedScene" uid="uid://bfagy760rqw5" path="res://scenes/particles/particle_1.tscn" id="2_xw461"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5lf"]
+draw_center = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bsrh0"]
+draw_center = false
+
+[node name="main_menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0807833, 0.0807833, 0.0807833, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 84.0
+offset_top = -329.0
+grow_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/outline_size = 0
+theme_override_styles/hover = SubResource("StyleBoxFlat_yf5lf")
+theme_override_styles/normal = SubResource("StyleBoxFlat_bsrh0")
+text = "Play"
+alignment = 0
+script = ExtResource("1_04t62")
+
+[node name="GPUParticles2D" parent="VBoxContainer/HBoxContainer/Button" instance=ExtResource("2_xw461")]
+position = Vector2(-17.5, 13.9999)
+
+[node name="Line2D" type="Line2D" parent="VBoxContainer/HBoxContainer/Button"]
+position = Vector2(-26, -313)
+scale = Vector2(0.266304, 1)
+points = PackedVector2Array(255, 342, 81, 342)
+width = 5.0
+
+[connection signal="mouse_entered" from="VBoxContainer/HBoxContainer/Button" to="VBoxContainer/HBoxContainer/Button" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/HBoxContainer/Button" to="VBoxContainer/HBoxContainer/Button" method="_on_mouse_exited"]
+[connection signal="ready" from="VBoxContainer/HBoxContainer/Button" to="VBoxContainer/HBoxContainer/Button" method="_on_ready"]

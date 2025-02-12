@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3 uid="uid://bfagy760rqw5"]
+
+[sub_resource type="Curve" id="Curve_nvvl4"]
+_data = [Vector2(0.20229, 0.230189), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="CPUParticles2D" type="CPUParticles2D"]
+amount = 30
+lifetime = 0.5
+emission_shape = 4
+emission_points = PackedVector2Array(-5, 0, -15, 5, -15, -5, -10, 3, -10, -3)
+emission_colors = PackedColorArray()
+gravity = Vector2(-280, 0)
+angle_min = -100.0
+angle_max = 100.0
+scale_amount_min = 15.0
+scale_amount_max = 15.0
+scale_amount_curve = SubResource("Curve_nvvl4")
