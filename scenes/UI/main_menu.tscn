@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://ba7xf1mwr668f"]
+[gd_scene load_steps=6 format=3 uid="uid://ba7xf1mwr668f"]
 
 [ext_resource type="Script" path="res://scripts/UI/btn_animation.gd" id="1_04t62"]
 [ext_resource type="PackedScene" uid="uid://bfagy760rqw5" path="res://scenes/particles/particle_1.tscn" id="2_xw461"]
+[ext_resource type="Texture2D" uid="uid://85jieh0r5ath" path="res://assets/pop.jpg" id="3_k7isg"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5lf"]
 draw_center = false
@@ -26,7 +27,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.0807833, 0.0807833, 0.0807833, 1)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="Container" type="VBoxContainer" parent="."]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 1.0
@@ -35,11 +36,12 @@ anchor_bottom = 1.0
 offset_left = 84.0
 offset_top = -329.0
 grow_vertical = 0
+theme_override_constants/separation = 35
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+[node name="Button_Element1" type="HBoxContainer" parent="Container"]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer"]
+[node name="btn_play" type="Button" parent="Container/Button_Element1"]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/outline_size = 0
@@ -49,15 +51,250 @@ text = "Play"
 alignment = 0
 script = ExtResource("1_04t62")
 
-[node name="GPUParticles2D" parent="VBoxContainer/HBoxContainer/Button" instance=ExtResource("2_xw461")]
+[node name="GPUParticles2D" parent="Container/Button_Element1/btn_play" instance=ExtResource("2_xw461")]
 position = Vector2(-17.5, 13.9999)
 
-[node name="Line2D" type="Line2D" parent="VBoxContainer/HBoxContainer/Button"]
+[node name="Line2D" type="Line2D" parent="Container/Button_Element1/btn_play"]
+visible = false
 position = Vector2(-26, -313)
 scale = Vector2(0.266304, 1)
 points = PackedVector2Array(255, 342, 81, 342)
 width = 5.0
 
-[connection signal="mouse_entered" from="VBoxContainer/HBoxContainer/Button" to="VBoxContainer/HBoxContainer/Button" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="VBoxContainer/HBoxContainer/Button" to="VBoxContainer/HBoxContainer/Button" method="_on_mouse_exited"]
-[connection signal="ready" from="VBoxContainer/HBoxContainer/Button" to="VBoxContainer/HBoxContainer/Button" method="_on_ready"]
+[node name="Button_Element2" type="HBoxContainer" parent="Container"]
+layout_mode = 2
+
+[node name="btn_settings" type="Button" parent="Container/Button_Element2"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/outline_size = 0
+theme_override_styles/hover = SubResource("StyleBoxFlat_yf5lf")
+theme_override_styles/normal = SubResource("StyleBoxFlat_bsrh0")
+text = "Settings"
+alignment = 0
+script = ExtResource("1_04t62")
+
+[node name="GPUParticles2D" parent="Container/Button_Element2/btn_settings" instance=ExtResource("2_xw461")]
+position = Vector2(-17.5, 13.9999)
+
+[node name="Line2D" type="Line2D" parent="Container/Button_Element2/btn_settings"]
+visible = false
+position = Vector2(-26, -313)
+scale = Vector2(0.266304, 1)
+points = PackedVector2Array(360.49, 341, 81, 341)
+width = 5.0
+
+[node name="Button_Element3" type="HBoxContainer" parent="Container"]
+layout_mode = 2
+
+[node name="btn_credits" type="Button" parent="Container/Button_Element3"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/outline_size = 0
+theme_override_styles/hover = SubResource("StyleBoxFlat_yf5lf")
+theme_override_styles/normal = SubResource("StyleBoxFlat_bsrh0")
+text = "Credits"
+alignment = 0
+script = ExtResource("1_04t62")
+
+[node name="GPUParticles2D" parent="Container/Button_Element3/btn_credits" instance=ExtResource("2_xw461")]
+position = Vector2(-17.5, 13.9999)
+
+[node name="Line2D" type="Line2D" parent="Container/Button_Element3/btn_credits"]
+visible = false
+position = Vector2(-26, -313)
+scale = Vector2(0.266304, 1)
+points = PackedVector2Array(315.429, 340, 81, 340)
+width = 5.0
+
+[node name="Button_Element4" type="HBoxContainer" parent="Container"]
+layout_mode = 2
+
+[node name="btn_exit" type="Button" parent="Container/Button_Element4"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/outline_size = 0
+theme_override_styles/hover = SubResource("StyleBoxFlat_yf5lf")
+theme_override_styles/normal = SubResource("StyleBoxFlat_bsrh0")
+text = "Exit"
+alignment = 0
+script = ExtResource("1_04t62")
+
+[node name="GPUParticles2D" parent="Container/Button_Element4/btn_exit" instance=ExtResource("2_xw461")]
+position = Vector2(-17.5, 13.9999)
+
+[node name="Line2D" type="Line2D" parent="Container/Button_Element4/btn_exit"]
+visible = false
+position = Vector2(-26, -313)
+scale = Vector2(0.266304, 1)
+points = PackedVector2Array(221.551, 343, 81, 343)
+width = 5.0
+
+[node name="saves" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -497.0
+offset_top = -423.0
+offset_right = -581.0
+offset_bottom = -53.0
+grow_vertical = 0
+theme_override_constants/separation = 35
+
+[node name="Save_Element1" type="HBoxContainer" parent="saves"]
+clip_contents = true
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="saves/Save_Element1"]
+position = Vector2(439, 46)
+scale = Vector2(0.0961914, 0.0961914)
+texture = ExtResource("3_k7isg")
+
+[node name="btn_play" type="Button" parent="saves/Save_Element1"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/outline_size = 0
+theme_override_styles/hover = SubResource("StyleBoxFlat_yf5lf")
+theme_override_styles/normal = SubResource("StyleBoxFlat_bsrh0")
+text = "Save 01
+"
+alignment = 0
+script = ExtResource("1_04t62")
+
+[node name="GPUParticles2D" parent="saves/Save_Element1/btn_play" instance=ExtResource("2_xw461")]
+position = Vector2(-17.5, 48.9999)
+
+[node name="Line2D" type="Line2D" parent="saves/Save_Element1/btn_play"]
+visible = false
+position = Vector2(-26, -313)
+scale = Vector2(0.266304, 1)
+points = PackedVector2Array(255, 342, 81, 342)
+width = 5.0
+
+[node name="Save_Element2" type="HBoxContainer" parent="saves"]
+clip_contents = true
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="saves/Save_Element2"]
+position = Vector2(439, 46)
+scale = Vector2(0.0961914, 0.0961914)
+texture = ExtResource("3_k7isg")
+
+[node name="btn_play" type="Button" parent="saves/Save_Element2"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/outline_size = 0
+theme_override_styles/hover = SubResource("StyleBoxFlat_yf5lf")
+theme_override_styles/normal = SubResource("StyleBoxFlat_bsrh0")
+text = "Save 01
+"
+alignment = 0
+script = ExtResource("1_04t62")
+
+[node name="GPUParticles2D" parent="saves/Save_Element2/btn_play" instance=ExtResource("2_xw461")]
+position = Vector2(-17.5, 48.9999)
+
+[node name="Line2D" type="Line2D" parent="saves/Save_Element2/btn_play"]
+visible = false
+position = Vector2(-26, -313)
+scale = Vector2(0.266304, 1)
+points = PackedVector2Array(255, 342, 81, 342)
+width = 5.0
+
+[node name="Save_Element3" type="HBoxContainer" parent="saves"]
+clip_contents = true
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="saves/Save_Element3"]
+position = Vector2(439, 46)
+scale = Vector2(0.0961914, 0.0961914)
+texture = ExtResource("3_k7isg")
+
+[node name="btn_play" type="Button" parent="saves/Save_Element3"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/outline_size = 0
+theme_override_styles/hover = SubResource("StyleBoxFlat_yf5lf")
+theme_override_styles/normal = SubResource("StyleBoxFlat_bsrh0")
+text = "Save 01
+"
+alignment = 0
+script = ExtResource("1_04t62")
+
+[node name="GPUParticles2D" parent="saves/Save_Element3/btn_play" instance=ExtResource("2_xw461")]
+position = Vector2(-17.5, 48.9999)
+
+[node name="Line2D" type="Line2D" parent="saves/Save_Element3/btn_play"]
+visible = false
+position = Vector2(-26, -313)
+scale = Vector2(0.266304, 1)
+points = PackedVector2Array(255, 342, 81, 342)
+width = 5.0
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+offset_left = 70.0
+offset_top = 67.0
+offset_right = -32.0
+offset_bottom = 121.0
+theme_override_font_sizes/font_size = 39
+text = "Big Game we're making!!!"
+
+[node name="Label" type="Label" parent="Label"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+offset_left = 320.0
+offset_top = 65.0
+offset_right = 9.0
+offset_bottom = 94.0
+theme_override_font_sizes/font_size = 19
+text = "Something Studio"
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.946
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1016.0
+offset_top = 4.992
+offset_right = -12.0
+offset_bottom = -8.0
+theme_override_font_sizes/font_size = 14
+text = "© Copyright 2025"
+
+[connection signal="mouse_entered" from="Container/Button_Element1/btn_play" to="Container/Button_Element1/btn_play" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Container/Button_Element1/btn_play" to="Container/Button_Element1/btn_play" method="_on_mouse_exited"]
+[connection signal="pressed" from="Container/Button_Element1/btn_play" to="Container/Button_Element1/btn_play" method="_on_pressed"]
+[connection signal="ready" from="Container/Button_Element1/btn_play" to="Container/Button_Element1/btn_play" method="_on_ready"]
+[connection signal="mouse_entered" from="Container/Button_Element2/btn_settings" to="Container/Button_Element2/btn_settings" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Container/Button_Element2/btn_settings" to="Container/Button_Element2/btn_settings" method="_on_mouse_exited"]
+[connection signal="ready" from="Container/Button_Element2/btn_settings" to="Container/Button_Element2/btn_settings" method="_on_ready"]
+[connection signal="mouse_entered" from="Container/Button_Element3/btn_credits" to="Container/Button_Element3/btn_credits" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Container/Button_Element3/btn_credits" to="Container/Button_Element3/btn_credits" method="_on_mouse_exited"]
+[connection signal="pressed" from="Container/Button_Element3/btn_credits" to="Container/Button_Element1/btn_play" method="_on_btn_credits_pressed"]
+[connection signal="ready" from="Container/Button_Element3/btn_credits" to="Container/Button_Element3/btn_credits" method="_on_ready"]
+[connection signal="mouse_entered" from="Container/Button_Element4/btn_exit" to="Container/Button_Element4/btn_exit" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Container/Button_Element4/btn_exit" to="Container/Button_Element4/btn_exit" method="_on_mouse_exited"]
+[connection signal="pressed" from="Container/Button_Element4/btn_exit" to="Container/Button_Element1/btn_play" method="_on_btn_exit_pressed"]
+[connection signal="ready" from="Container/Button_Element4/btn_exit" to="Container/Button_Element4/btn_exit" method="_on_ready"]
+[connection signal="mouse_entered" from="saves/Save_Element1/btn_play" to="saves/Save_Element1/btn_play" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="saves/Save_Element1/btn_play" to="saves/Save_Element1/btn_play" method="_on_mouse_exited"]
+[connection signal="pressed" from="saves/Save_Element1/btn_play" to="saves/Save_Element1/btn_play" method="_on_pressed"]
+[connection signal="ready" from="saves/Save_Element1/btn_play" to="saves/Save_Element1/btn_play" method="_on_ready"]
+[connection signal="mouse_entered" from="saves/Save_Element2/btn_play" to="saves/Save_Element2/btn_play" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="saves/Save_Element2/btn_play" to="saves/Save_Element2/btn_play" method="_on_mouse_exited"]
+[connection signal="pressed" from="saves/Save_Element2/btn_play" to="saves/Save_Element2/btn_play" method="_on_pressed"]
+[connection signal="ready" from="saves/Save_Element2/btn_play" to="saves/Save_Element2/btn_play" method="_on_ready"]
+[connection signal="mouse_entered" from="saves/Save_Element3/btn_play" to="saves/Save_Element3/btn_play" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="saves/Save_Element3/btn_play" to="saves/Save_Element3/btn_play" method="_on_mouse_exited"]
+[connection signal="pressed" from="saves/Save_Element3/btn_play" to="saves/Save_Element3/btn_play" method="_on_pressed"]
+[connection signal="ready" from="saves/Save_Element3/btn_play" to="saves/Save_Element3/btn_play" method="_on_ready"]
