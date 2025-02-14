@@ -1,8 +1,10 @@
-[gd_scene load_steps=6 format=3 uid="uid://ba7xf1mwr668f"]
+[gd_scene load_steps=8 format=3 uid="uid://ba7xf1mwr668f"]
 
 [ext_resource type="Script" path="res://scripts/UI/btn_animation.gd" id="1_04t62"]
 [ext_resource type="PackedScene" uid="uid://bfagy760rqw5" path="res://scenes/particles/particle_1.tscn" id="2_xw461"]
 [ext_resource type="Texture2D" uid="uid://85jieh0r5ath" path="res://assets/pop.jpg" id="3_k7isg"]
+[ext_resource type="AudioStream" uid="uid://cawyfs2wg6cnv" path="res://assets/UI/c.wav" id="4_df65i"]
+[ext_resource type="AudioStream" uid="uid://bmbs4ip1cjp2a" path="res://assets/UI/a.wav" id="4_h32qs"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5lf"]
 draw_center = false
@@ -41,94 +43,98 @@ theme_override_constants/separation = 35
 [node name="Button_Element1" type="HBoxContainer" parent="Container"]
 layout_mode = 2
 
-[node name="btn_play" type="Button" parent="Container/Button_Element1"]
+[node name="btn_play" type="TextureButton" parent="Container/Button_Element1"]
+custom_minimum_size = Vector2(50, 30)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_constants/outline_size = 0
-theme_override_styles/hover = SubResource("StyleBoxFlat_yf5lf")
-theme_override_styles/normal = SubResource("StyleBoxFlat_bsrh0")
-text = "Play"
-alignment = 0
+mouse_default_cursor_shape = 2
 script = ExtResource("1_04t62")
 
-[node name="GPUParticles2D" parent="Container/Button_Element1/btn_play" instance=ExtResource("2_xw461")]
-position = Vector2(-17.5, 13.9999)
+[node name="RichTextLabel" type="RichTextLabel" parent="Container/Button_Element1/btn_play"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+bbcode_enabled = true
+text = "Play"
 
-[node name="Line2D" type="Line2D" parent="Container/Button_Element1/btn_play"]
-visible = false
-position = Vector2(-26, -313)
-scale = Vector2(0.266304, 1)
-points = PackedVector2Array(255, 342, 81, 342)
-width = 5.0
+[node name="GPUParticles2D" parent="Container/Button_Element1/btn_play" instance=ExtResource("2_xw461")]
+position = Vector2(-7.5, 12.9999)
 
 [node name="Button_Element2" type="HBoxContainer" parent="Container"]
 layout_mode = 2
 
-[node name="btn_settings" type="Button" parent="Container/Button_Element2"]
+[node name="btn_play" type="TextureButton" parent="Container/Button_Element2"]
+custom_minimum_size = Vector2(50, 30)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_constants/outline_size = 0
-theme_override_styles/hover = SubResource("StyleBoxFlat_yf5lf")
-theme_override_styles/normal = SubResource("StyleBoxFlat_bsrh0")
-text = "Settings"
-alignment = 0
+mouse_default_cursor_shape = 2
 script = ExtResource("1_04t62")
 
-[node name="GPUParticles2D" parent="Container/Button_Element2/btn_settings" instance=ExtResource("2_xw461")]
-position = Vector2(-17.5, 13.9999)
+[node name="RichTextLabel" type="RichTextLabel" parent="Container/Button_Element2/btn_play"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+bbcode_enabled = true
+text = "Play"
 
-[node name="Line2D" type="Line2D" parent="Container/Button_Element2/btn_settings"]
-visible = false
-position = Vector2(-26, -313)
-scale = Vector2(0.266304, 1)
-points = PackedVector2Array(360.49, 341, 81, 341)
-width = 5.0
+[node name="GPUParticles2D" parent="Container/Button_Element2/btn_play" instance=ExtResource("2_xw461")]
+position = Vector2(-7.5, 12.9999)
 
 [node name="Button_Element3" type="HBoxContainer" parent="Container"]
 layout_mode = 2
 
-[node name="btn_credits" type="Button" parent="Container/Button_Element3"]
+[node name="btn_play" type="TextureButton" parent="Container/Button_Element3"]
+custom_minimum_size = Vector2(50, 30)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_constants/outline_size = 0
-theme_override_styles/hover = SubResource("StyleBoxFlat_yf5lf")
-theme_override_styles/normal = SubResource("StyleBoxFlat_bsrh0")
-text = "Credits"
-alignment = 0
+mouse_default_cursor_shape = 2
 script = ExtResource("1_04t62")
 
-[node name="GPUParticles2D" parent="Container/Button_Element3/btn_credits" instance=ExtResource("2_xw461")]
-position = Vector2(-17.5, 13.9999)
+[node name="RichTextLabel" type="RichTextLabel" parent="Container/Button_Element3/btn_play"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+bbcode_enabled = true
+text = "Play"
 
-[node name="Line2D" type="Line2D" parent="Container/Button_Element3/btn_credits"]
-visible = false
-position = Vector2(-26, -313)
-scale = Vector2(0.266304, 1)
-points = PackedVector2Array(315.429, 340, 81, 340)
-width = 5.0
+[node name="GPUParticles2D" parent="Container/Button_Element3/btn_play" instance=ExtResource("2_xw461")]
+position = Vector2(-7.5, 12.9999)
 
 [node name="Button_Element4" type="HBoxContainer" parent="Container"]
 layout_mode = 2
 
-[node name="btn_exit" type="Button" parent="Container/Button_Element4"]
+[node name="btn_play" type="TextureButton" parent="Container/Button_Element4"]
+custom_minimum_size = Vector2(50, 30)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_constants/outline_size = 0
-theme_override_styles/hover = SubResource("StyleBoxFlat_yf5lf")
-theme_override_styles/normal = SubResource("StyleBoxFlat_bsrh0")
-text = "Exit"
-alignment = 0
+mouse_default_cursor_shape = 2
 script = ExtResource("1_04t62")
 
-[node name="GPUParticles2D" parent="Container/Button_Element4/btn_exit" instance=ExtResource("2_xw461")]
-position = Vector2(-17.5, 13.9999)
+[node name="RichTextLabel" type="RichTextLabel" parent="Container/Button_Element4/btn_play"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+bbcode_enabled = true
+text = "Play"
 
-[node name="Line2D" type="Line2D" parent="Container/Button_Element4/btn_exit"]
-visible = false
-position = Vector2(-26, -313)
-scale = Vector2(0.266304, 1)
-points = PackedVector2Array(221.551, 343, 81, 343)
-width = 5.0
+[node name="GPUParticles2D" parent="Container/Button_Element4/btn_play" instance=ExtResource("2_xw461")]
+position = Vector2(-7.5, 12.9999)
 
 [node name="saves" type="VBoxContainer" parent="."]
 layout_mode = 1
@@ -162,7 +168,6 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_bsrh0")
 text = "Save 01
 "
 alignment = 0
-script = ExtResource("1_04t62")
 
 [node name="GPUParticles2D" parent="saves/Save_Element1/btn_play" instance=ExtResource("2_xw461")]
 position = Vector2(-17.5, 48.9999)
@@ -193,7 +198,6 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_bsrh0")
 text = "Save 01
 "
 alignment = 0
-script = ExtResource("1_04t62")
 
 [node name="GPUParticles2D" parent="saves/Save_Element2/btn_play" instance=ExtResource("2_xw461")]
 position = Vector2(-17.5, 48.9999)
@@ -224,7 +228,6 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_bsrh0")
 text = "Save 01
 "
 alignment = 0
-script = ExtResource("1_04t62")
 
 [node name="GPUParticles2D" parent="saves/Save_Element3/btn_play" instance=ExtResource("2_xw461")]
 position = Vector2(-17.5, 48.9999)
@@ -271,21 +274,27 @@ offset_bottom = -8.0
 theme_override_font_sizes/font_size = 14
 text = "© Copyright 2025"
 
+[node name="clickSound" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(-497, 360)
+stream = ExtResource("4_df65i")
+
+[node name="hoverSound" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(-497, 360)
+stream = ExtResource("4_h32qs")
+max_polyphony = 4
+
 [connection signal="mouse_entered" from="Container/Button_Element1/btn_play" to="Container/Button_Element1/btn_play" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="Container/Button_Element1/btn_play" to="Container/Button_Element1/btn_play" method="_on_mouse_exited"]
 [connection signal="pressed" from="Container/Button_Element1/btn_play" to="Container/Button_Element1/btn_play" method="_on_pressed"]
-[connection signal="ready" from="Container/Button_Element1/btn_play" to="Container/Button_Element1/btn_play" method="_on_ready"]
-[connection signal="mouse_entered" from="Container/Button_Element2/btn_settings" to="Container/Button_Element2/btn_settings" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="Container/Button_Element2/btn_settings" to="Container/Button_Element2/btn_settings" method="_on_mouse_exited"]
-[connection signal="ready" from="Container/Button_Element2/btn_settings" to="Container/Button_Element2/btn_settings" method="_on_ready"]
-[connection signal="mouse_entered" from="Container/Button_Element3/btn_credits" to="Container/Button_Element3/btn_credits" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="Container/Button_Element3/btn_credits" to="Container/Button_Element3/btn_credits" method="_on_mouse_exited"]
-[connection signal="pressed" from="Container/Button_Element3/btn_credits" to="Container/Button_Element1/btn_play" method="_on_btn_credits_pressed"]
-[connection signal="ready" from="Container/Button_Element3/btn_credits" to="Container/Button_Element3/btn_credits" method="_on_ready"]
-[connection signal="mouse_entered" from="Container/Button_Element4/btn_exit" to="Container/Button_Element4/btn_exit" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="Container/Button_Element4/btn_exit" to="Container/Button_Element4/btn_exit" method="_on_mouse_exited"]
-[connection signal="pressed" from="Container/Button_Element4/btn_exit" to="Container/Button_Element1/btn_play" method="_on_btn_exit_pressed"]
-[connection signal="ready" from="Container/Button_Element4/btn_exit" to="Container/Button_Element4/btn_exit" method="_on_ready"]
+[connection signal="mouse_entered" from="Container/Button_Element2/btn_play" to="Container/Button_Element2/btn_play" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Container/Button_Element2/btn_play" to="Container/Button_Element2/btn_play" method="_on_mouse_exited"]
+[connection signal="pressed" from="Container/Button_Element2/btn_play" to="Container/Button_Element2/btn_play" method="_on_pressed"]
+[connection signal="mouse_entered" from="Container/Button_Element3/btn_play" to="Container/Button_Element3/btn_play" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Container/Button_Element3/btn_play" to="Container/Button_Element3/btn_play" method="_on_mouse_exited"]
+[connection signal="pressed" from="Container/Button_Element3/btn_play" to="Container/Button_Element3/btn_play" method="_on_pressed"]
+[connection signal="mouse_entered" from="Container/Button_Element4/btn_play" to="Container/Button_Element4/btn_play" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Container/Button_Element4/btn_play" to="Container/Button_Element4/btn_play" method="_on_mouse_exited"]
+[connection signal="pressed" from="Container/Button_Element4/btn_play" to="Container/Button_Element4/btn_play" method="_on_pressed"]
 [connection signal="mouse_entered" from="saves/Save_Element1/btn_play" to="saves/Save_Element1/btn_play" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="saves/Save_Element1/btn_play" to="saves/Save_Element1/btn_play" method="_on_mouse_exited"]
 [connection signal="pressed" from="saves/Save_Element1/btn_play" to="saves/Save_Element1/btn_play" method="_on_pressed"]
