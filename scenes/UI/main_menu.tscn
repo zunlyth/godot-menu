@@ -1,8 +1,8 @@
 [gd_scene load_steps=8 format=3 uid="uid://ba7xf1mwr668f"]
 
-[ext_resource type="Script" path="res://scripts/UI/btn_animation.gd" id="1_04t62"]
 [ext_resource type="PackedScene" uid="uid://bfagy760rqw5" path="res://scenes/particles/particle_1.tscn" id="2_xw461"]
 [ext_resource type="Texture2D" uid="uid://85jieh0r5ath" path="res://assets/pop.jpg" id="3_k7isg"]
+[ext_resource type="PackedScene" uid="uid://dk8o47phn7jwp" path="res://scenes/UI/btn_menu.tscn" id="3_mlrle"]
 [ext_resource type="AudioStream" uid="uid://cawyfs2wg6cnv" path="res://assets/UI/c.wav" id="4_df65i"]
 [ext_resource type="AudioStream" uid="uid://bmbs4ip1cjp2a" path="res://assets/UI/a.wav" id="4_h32qs"]
 
@@ -29,112 +29,53 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.0807833, 0.0807833, 0.0807833, 1)
 
-[node name="Container" type="VBoxContainer" parent="."]
+[node name="SplitContainer" type="SplitContainer" parent="."]
+layout_mode = 0
+offset_right = 598.0
+offset_bottom = 648.0
+split_offset = 220
+vertical = true
+
+[node name="MarginContainer2" type="MarginContainer" parent="SplitContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 70
+
+[node name="Label" type="Label" parent="SplitContainer/MarginContainer2"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 39
+text = "Big Game we're making!!!"
+
+[node name="Label" type="Label" parent="SplitContainer/MarginContainer2/Label"]
 layout_mode = 1
 anchors_preset = -1
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = 84.0
-offset_top = -329.0
-grow_vertical = 0
+anchor_right = 1.0
+offset_left = 320.0
+offset_top = 65.0
+offset_right = 9.0
+offset_bottom = 94.0
+theme_override_font_sizes/font_size = 19
+text = "Something Studio"
+
+[node name="MarginContainer" type="MarginContainer" parent="SplitContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = -400
+theme_override_constants/margin_top = 40
+
+[node name="Container" type="VBoxContainer" parent="SplitContainer/MarginContainer"]
+layout_mode = 2
 theme_override_constants/separation = 35
 
-[node name="Button_Element1" type="HBoxContainer" parent="Container"]
+[node name="btn_play" parent="SplitContainer/MarginContainer/Container" instance=ExtResource("3_mlrle")]
 layout_mode = 2
 
-[node name="btn_play" type="TextureButton" parent="Container/Button_Element1"]
-custom_minimum_size = Vector2(50, 30)
-layout_mode = 2
-size_flags_horizontal = 4
-mouse_default_cursor_shape = 2
-script = ExtResource("1_04t62")
-
-[node name="RichTextLabel" type="RichTextLabel" parent="Container/Button_Element1/btn_play"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 1
-bbcode_enabled = true
-text = "Play"
-
-[node name="GPUParticles2D" parent="Container/Button_Element1/btn_play" instance=ExtResource("2_xw461")]
-position = Vector2(-7.5, 12.9999)
-
-[node name="Button_Element2" type="HBoxContainer" parent="Container"]
+[node name="btn_settings" parent="SplitContainer/MarginContainer/Container" instance=ExtResource("3_mlrle")]
 layout_mode = 2
 
-[node name="btn_play" type="TextureButton" parent="Container/Button_Element2"]
-custom_minimum_size = Vector2(50, 30)
-layout_mode = 2
-size_flags_horizontal = 4
-mouse_default_cursor_shape = 2
-script = ExtResource("1_04t62")
-
-[node name="RichTextLabel" type="RichTextLabel" parent="Container/Button_Element2/btn_play"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 1
-bbcode_enabled = true
-text = "Play"
-
-[node name="GPUParticles2D" parent="Container/Button_Element2/btn_play" instance=ExtResource("2_xw461")]
-position = Vector2(-7.5, 12.9999)
-
-[node name="Button_Element3" type="HBoxContainer" parent="Container"]
+[node name="btn_credits" parent="SplitContainer/MarginContainer/Container" instance=ExtResource("3_mlrle")]
 layout_mode = 2
 
-[node name="btn_play" type="TextureButton" parent="Container/Button_Element3"]
-custom_minimum_size = Vector2(50, 30)
+[node name="btn_exit" parent="SplitContainer/MarginContainer/Container" instance=ExtResource("3_mlrle")]
 layout_mode = 2
-size_flags_horizontal = 4
-mouse_default_cursor_shape = 2
-script = ExtResource("1_04t62")
-
-[node name="RichTextLabel" type="RichTextLabel" parent="Container/Button_Element3/btn_play"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 1
-bbcode_enabled = true
-text = "Play"
-
-[node name="GPUParticles2D" parent="Container/Button_Element3/btn_play" instance=ExtResource("2_xw461")]
-position = Vector2(-7.5, 12.9999)
-
-[node name="Button_Element4" type="HBoxContainer" parent="Container"]
-layout_mode = 2
-
-[node name="btn_play" type="TextureButton" parent="Container/Button_Element4"]
-custom_minimum_size = Vector2(50, 30)
-layout_mode = 2
-size_flags_horizontal = 4
-mouse_default_cursor_shape = 2
-script = ExtResource("1_04t62")
-
-[node name="RichTextLabel" type="RichTextLabel" parent="Container/Button_Element4/btn_play"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 1
-bbcode_enabled = true
-text = "Play"
-
-[node name="GPUParticles2D" parent="Container/Button_Element4/btn_play" instance=ExtResource("2_xw461")]
-position = Vector2(-7.5, 12.9999)
 
 [node name="saves" type="VBoxContainer" parent="."]
 layout_mode = 1
@@ -239,28 +180,6 @@ scale = Vector2(0.266304, 1)
 points = PackedVector2Array(255, 342, 81, 342)
 width = 5.0
 
-[node name="Label" type="Label" parent="."]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 0.5
-offset_left = 70.0
-offset_top = 67.0
-offset_right = -32.0
-offset_bottom = 121.0
-theme_override_font_sizes/font_size = 39
-text = "Big Game we're making!!!"
-
-[node name="Label" type="Label" parent="Label"]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.0
-offset_left = 320.0
-offset_top = 65.0
-offset_right = 9.0
-offset_bottom = 94.0
-theme_override_font_sizes/font_size = 19
-text = "Something Studio"
-
 [node name="Label2" type="Label" parent="."]
 layout_mode = 1
 anchors_preset = -1
@@ -283,18 +202,7 @@ position = Vector2(-497, 360)
 stream = ExtResource("4_h32qs")
 max_polyphony = 4
 
-[connection signal="mouse_entered" from="Container/Button_Element1/btn_play" to="Container/Button_Element1/btn_play" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="Container/Button_Element1/btn_play" to="Container/Button_Element1/btn_play" method="_on_mouse_exited"]
-[connection signal="pressed" from="Container/Button_Element1/btn_play" to="Container/Button_Element1/btn_play" method="_on_pressed"]
-[connection signal="mouse_entered" from="Container/Button_Element2/btn_play" to="Container/Button_Element2/btn_play" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="Container/Button_Element2/btn_play" to="Container/Button_Element2/btn_play" method="_on_mouse_exited"]
-[connection signal="pressed" from="Container/Button_Element2/btn_play" to="Container/Button_Element2/btn_play" method="_on_pressed"]
-[connection signal="mouse_entered" from="Container/Button_Element3/btn_play" to="Container/Button_Element3/btn_play" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="Container/Button_Element3/btn_play" to="Container/Button_Element3/btn_play" method="_on_mouse_exited"]
-[connection signal="pressed" from="Container/Button_Element3/btn_play" to="Container/Button_Element3/btn_play" method="_on_pressed"]
-[connection signal="mouse_entered" from="Container/Button_Element4/btn_play" to="Container/Button_Element4/btn_play" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="Container/Button_Element4/btn_play" to="Container/Button_Element4/btn_play" method="_on_mouse_exited"]
-[connection signal="pressed" from="Container/Button_Element4/btn_play" to="Container/Button_Element4/btn_play" method="_on_pressed"]
+[connection signal="ready" from="SplitContainer/MarginContainer/Container/btn_play" to="SplitContainer/MarginContainer/Container/btn_play" method="_on_ready"]
 [connection signal="mouse_entered" from="saves/Save_Element1/btn_play" to="saves/Save_Element1/btn_play" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="saves/Save_Element1/btn_play" to="saves/Save_Element1/btn_play" method="_on_mouse_exited"]
 [connection signal="pressed" from="saves/Save_Element1/btn_play" to="saves/Save_Element1/btn_play" method="_on_pressed"]

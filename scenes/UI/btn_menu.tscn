@@ -14,7 +14,7 @@ size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
 script = ExtResource("1_a8c4u")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="."]
+[node name="txt_button" type="RichTextLabel" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -25,8 +25,9 @@ mouse_filter = 1
 bbcode_enabled = true
 text = "Play"
 
-[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+[node name="hover_particles" type="CPUParticles2D" parent="."]
 position = Vector2(-7.5, 13)
+emitting = false
 amount = 30
 lifetime = 0.5
 emission_shape = 4
@@ -39,11 +40,11 @@ scale_amount_min = 15.0
 scale_amount_max = 15.0
 scale_amount_curve = SubResource("Curve_0b6cg")
 
-[node name="clickSound" type="AudioStreamPlayer2D" parent="."]
+[node name="snd_click" type="AudioStreamPlayer2D" parent="."]
 position = Vector2(-497, 360)
 stream = ExtResource("2_0p82b")
 
-[node name="hoverSound" type="AudioStreamPlayer2D" parent="."]
+[node name="snd_hover" type="AudioStreamPlayer2D" parent="."]
 position = Vector2(-497, 360)
 stream = ExtResource("3_8hv7q")
 max_polyphony = 4
