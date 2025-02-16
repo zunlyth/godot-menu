@@ -1,10 +1,10 @@
 [gd_scene load_steps=8 format=3 uid="uid://ba7xf1mwr668f"]
 
+[ext_resource type="Texture2D" uid="uid://bd63wdgv8sa7a" path="res://assets/music/bg_miku2.jpg" id="1_87rig"]
 [ext_resource type="PackedScene" uid="uid://bfagy760rqw5" path="res://scenes/particles/particle_1.tscn" id="2_xw461"]
 [ext_resource type="Texture2D" uid="uid://85jieh0r5ath" path="res://assets/pop.jpg" id="3_k7isg"]
 [ext_resource type="PackedScene" uid="uid://dk8o47phn7jwp" path="res://scenes/UI/btn_menu.tscn" id="3_mlrle"]
-[ext_resource type="AudioStream" uid="uid://cawyfs2wg6cnv" path="res://assets/UI/c.wav" id="4_df65i"]
-[ext_resource type="AudioStream" uid="uid://bmbs4ip1cjp2a" path="res://assets/UI/a.wav" id="4_h32qs"]
+[ext_resource type="AudioStream" uid="uid://dl8ggrignqfhx" path="res://assets/music/music_main2.wav" id="5_0n2ju"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5lf"]
 draw_center = false
@@ -21,31 +21,40 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="ColorRect" type="ColorRect" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = 25.0
+offset_bottom = 11.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.0807833, 0.0807833, 0.0807833, 1)
+
+[node name="BgMiku" type="Sprite2D" parent="."]
+position = Vector2(522, 334)
+scale = Vector2(1.76615, 1.77295)
+texture = ExtResource("1_87rig")
 
 [node name="SplitContainer" type="SplitContainer" parent="."]
 layout_mode = 0
 offset_right = 598.0
 offset_bottom = 648.0
 split_offset = 220
+dragger_visibility = 2
 vertical = true
 
-[node name="MarginContainer2" type="MarginContainer" parent="SplitContainer"]
+[node name="mrg_title" type="MarginContainer" parent="SplitContainer"]
 layout_mode = 2
 theme_override_constants/margin_left = 70
 
-[node name="Label" type="Label" parent="SplitContainer/MarginContainer2"]
+[node name="title" type="Label" parent="SplitContainer/mrg_title"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 39
 text = "Big Game we're making!!!"
 
-[node name="Label" type="Label" parent="SplitContainer/MarginContainer2/Label"]
+[node name="studio_name" type="Label" parent="SplitContainer/mrg_title/title"]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -56,26 +65,31 @@ offset_bottom = 94.0
 theme_override_font_sizes/font_size = 19
 text = "Something Studio"
 
-[node name="MarginContainer" type="MarginContainer" parent="SplitContainer"]
+[node name="mrg_buttons" type="MarginContainer" parent="SplitContainer"]
 layout_mode = 2
 theme_override_constants/margin_left = -400
 theme_override_constants/margin_top = 40
 
-[node name="Container" type="VBoxContainer" parent="SplitContainer/MarginContainer"]
+[node name="vcn_buttons" type="VBoxContainer" parent="SplitContainer/mrg_buttons"]
 layout_mode = 2
 theme_override_constants/separation = 35
+alignment = 1
 
-[node name="btn_play" parent="SplitContainer/MarginContainer/Container" instance=ExtResource("3_mlrle")]
+[node name="btn_play" parent="SplitContainer/mrg_buttons/vcn_buttons" instance=ExtResource("3_mlrle")]
 layout_mode = 2
+text = "Play"
 
-[node name="btn_settings" parent="SplitContainer/MarginContainer/Container" instance=ExtResource("3_mlrle")]
+[node name="btn_settings" parent="SplitContainer/mrg_buttons/vcn_buttons" instance=ExtResource("3_mlrle")]
 layout_mode = 2
+text = "Settings"
 
-[node name="btn_credits" parent="SplitContainer/MarginContainer/Container" instance=ExtResource("3_mlrle")]
+[node name="btn_credits" parent="SplitContainer/mrg_buttons/vcn_buttons" instance=ExtResource("3_mlrle")]
 layout_mode = 2
+text = "Credits"
 
-[node name="btn_exit" parent="SplitContainer/MarginContainer/Container" instance=ExtResource("3_mlrle")]
+[node name="btn_exit" parent="SplitContainer/mrg_buttons/vcn_buttons" instance=ExtResource("3_mlrle")]
 layout_mode = 2
+text = "Exit"
 
 [node name="saves" type="VBoxContainer" parent="."]
 layout_mode = 1
@@ -83,10 +97,10 @@ anchors_preset = -1
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -497.0
-offset_top = -423.0
-offset_right = -581.0
-offset_bottom = -53.0
+offset_left = -825.0
+offset_top = -853.0
+offset_right = -909.0
+offset_bottom = -483.0
 grow_vertical = 0
 theme_override_constants/separation = 35
 
@@ -193,16 +207,12 @@ offset_bottom = -8.0
 theme_override_font_sizes/font_size = 14
 text = "© Copyright 2025"
 
-[node name="clickSound" type="AudioStreamPlayer2D" parent="."]
-position = Vector2(-497, 360)
-stream = ExtResource("4_df65i")
+[node name="MusicMain" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(214, 686)
+stream = ExtResource("5_0n2ju")
+autoplay = true
 
-[node name="hoverSound" type="AudioStreamPlayer2D" parent="."]
-position = Vector2(-497, 360)
-stream = ExtResource("4_h32qs")
-max_polyphony = 4
-
-[connection signal="ready" from="SplitContainer/MarginContainer/Container/btn_play" to="SplitContainer/MarginContainer/Container/btn_play" method="_on_ready"]
+[connection signal="ready" from="SplitContainer/mrg_buttons/vcn_buttons/btn_play" to="SplitContainer/mrg_buttons/vcn_buttons/btn_play" method="_on_ready"]
 [connection signal="mouse_entered" from="saves/Save_Element1/btn_play" to="saves/Save_Element1/btn_play" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="saves/Save_Element1/btn_play" to="saves/Save_Element1/btn_play" method="_on_mouse_exited"]
 [connection signal="pressed" from="saves/Save_Element1/btn_play" to="saves/Save_Element1/btn_play" method="_on_pressed"]

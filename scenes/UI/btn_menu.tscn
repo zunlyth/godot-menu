@@ -8,24 +8,26 @@
 _data = [Vector2(0.20229, 0.230189), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[node name="btn_play" type="TextureButton"]
+[node name="btn_menu" type="TextureButton"]
 custom_minimum_size = Vector2(50, 30)
 size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
 script = ExtResource("1_a8c4u")
 
-[node name="txt_button" type="RichTextLabel" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_right = 156.0
+offset_bottom = 28.0
+theme_override_constants/margin_left = 20
+
+[node name="txt_button" type="RichTextLabel" parent="MarginContainer"]
+layout_mode = 2
 mouse_filter = 1
 bbcode_enabled = true
 text = "Play"
 
-[node name="hover_particles" type="CPUParticles2D" parent="."]
+[node name="ptc_hover" type="CPUParticles2D" parent="MarginContainer"]
+modulate = Color(1, 1, 1, 0.25098)
 position = Vector2(-7.5, 13)
 emitting = false
 amount = 30
@@ -40,11 +42,27 @@ scale_amount_min = 15.0
 scale_amount_max = 15.0
 scale_amount_curve = SubResource("Curve_0b6cg")
 
-[node name="snd_click" type="AudioStreamPlayer2D" parent="."]
+[node name="ptc_inbutton" type="CPUParticles2D" parent="MarginContainer"]
+modulate = Color(1, 1, 1, 0.298039)
+show_behind_parent = true
+position = Vector2(80, 14)
+emitting = false
+amount = 70
+lifetime = 0.5
+emission_shape = 3
+emission_rect_extents = Vector2(78, 11)
+gravity = Vector2(0, 0)
+angle_min = -100.0
+angle_max = 100.0
+scale_amount_min = 15.0
+scale_amount_max = 15.0
+scale_amount_curve = SubResource("Curve_0b6cg")
+
+[node name="snd_click" type="AudioStreamPlayer2D" parent="MarginContainer"]
 position = Vector2(-497, 360)
 stream = ExtResource("2_0p82b")
 
-[node name="snd_hover" type="AudioStreamPlayer2D" parent="."]
+[node name="snd_hover" type="AudioStreamPlayer2D" parent="MarginContainer"]
 position = Vector2(-497, 360)
 stream = ExtResource("3_8hv7q")
 max_polyphony = 4
